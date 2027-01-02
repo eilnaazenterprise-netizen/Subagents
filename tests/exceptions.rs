@@ -835,9 +835,10 @@ print(len(fin_return()))
             norm(&vout.stderr),
         );
     }
-    // LeakSanitizer is unsupported on macOS (its runtime aborts on detect_leaks=1);
-    // the unwind-cleanliness checks below still run there.
-    let asan_options = if cfg!(target_os = "macos") {
+    // LeakSanitizer is unsupported on macOS (its runtime aborts on detect_leaks=1) and on
+    // Windows (E4 evidence, run 53259361906: "AddressSanitizer: detect_leaks is not supported
+    // on this platform", exit 1). The unwind-cleanliness checks below still run there.
+    let asan_options = if cfg!(any(target_os = "macos", windows)) {
         "detect_leaks=0:halt_on_error=1"
     } else {
         "detect_leaks=1:halt_on_error=1"
