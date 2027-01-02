@@ -1,21 +1,21 @@
 == verifying 1:1 source identity (below the dialect directive) ==
 == building Archx compiler (release) ==
 == building Suite 1: scalar benchmark (primes) ==
-compiled `benchmarks/primes.archx.lang` -> `/tmp/tmp.HkkcLy757F/primes_ax`
+compiled `benchmarks/primes.archx.lang` -> `/tmp/tmp.lkipIuGHzT/primes_ax`
 == building Suite 2: array benchmark (arrays) ==
-compiled `benchmarks/arrays.archx.lang` -> `/tmp/tmp.HkkcLy757F/arrays_ax`
+compiled `benchmarks/arrays.archx.lang` -> `/tmp/tmp.lkipIuGHzT/arrays_ax`
 == building Suite 3: composite Milestone 5 benchmark (composite) ==
-compiled `benchmarks/composite.archx.lang` -> `/tmp/tmp.HkkcLy757F/comp_ax`
+compiled `benchmarks/composite.archx.lang` -> `/tmp/tmp.lkipIuGHzT/comp_ax`
 == building Suite 4: Pythonic floating-point N-body benchmark (nbody_float) ==
-compiled `benchmarks/nbody_float.archx.lang` -> `/tmp/tmp.HkkcLy757F/nbody_ax`
+compiled `benchmarks/nbody_float.archx.lang` -> `/tmp/tmp.lkipIuGHzT/nbody_ax`
 == building Suite 5: Planar SIMD dict + Adaptive Static vs Dynamic (dict_bench) ==
-compiled `benchmarks/dict_bench.archx.lang` -> `/tmp/tmp.HkkcLy757F/dict_ax`
-compiled `benchmarks/dict_dynamic.archx.lang` -> `/tmp/tmp.HkkcLy757F/dict_ax_dyn`
+compiled `benchmarks/dict_bench.archx.lang` -> `/tmp/tmp.lkipIuGHzT/dict_ax`
+compiled `benchmarks/dict_dynamic.archx.lang` -> `/tmp/tmp.lkipIuGHzT/dict_ax_dyn`
 == building Suite 7: comprehension/generator pipelines & inline sorting (pipelines) ==
-compiled `benchmarks/pipelines.archx.lang` -> `/tmp/tmp.HkkcLy757F/pipe_ax`
+compiled `benchmarks/pipelines.archx.lang` -> `/tmp/tmp.lkipIuGHzT/pipe_ax`
 == building Suite 6: 5-Way Full-Feature Tour (examples/comparison/full_tour.*) ==
-compiled `examples/comparison/full_tour_pythonic.archx.lang` -> `/tmp/tmp.HkkcLy757F/tour_ax_py`
-compiled `examples/comparison/full_tour_speed.archx.lang` -> `/tmp/tmp.HkkcLy757F/tour_ax_spd`
+compiled `examples/comparison/full_tour_pythonic.archx.lang` -> `/tmp/tmp.lkipIuGHzT/tour_ax_py`
+compiled `examples/comparison/full_tour_speed.archx.lang` -> `/tmp/tmp.lkipIuGHzT/tour_ax_spd`
 
 == verifying Suite 1 (primes) outputs match (Python 3, C, Rust, Archx) ==
 75517
@@ -56,14 +56,14 @@ all implementations across all 7 suites agree!
 == timing Suite 7 (pipelines): Python best of 3, native best of 7 (ms) ==
 == timing Suite 6 (5-Way Full-Feature Tour): Python best of 3, native best of 7 (ms) ==
 Archx instrumented PGO A/B (AX-090) — v0.9.1
-host: Linux 7.0.0-1020-azure x86_64
+host: Linux 7.0.0-1018-aws x86_64
 clang: Ubuntu clang version 18.1.3 (1ubuntu1)
 llvm-profdata: Ubuntu LLVM version 18.1.3
 runs per point: 15 (interleaved baseline/PGO; best and mean wall-clock ms, smaller is better)
 
 benchmark               base best   pgo best  best gain  base mean   pgo mean  byte-identical
-full_tour_speed                17         16     +5.88%         17         17  yes
-full_tour_pythonic             41         40     +2.44%         41         40  yes
+full_tour_speed                12         11     +8.33%         12         11  yes
+full_tour_pythonic             29         29     +0.00%         29         29  yes
 
 pipeline: archx <src> --pgo=generate -> training run -> llvm-profdata merge -> archx <src> --pgo=use
 profiles stored per benchmark:
@@ -89,10 +89,10 @@ optimisation: python3 (CPython), clang -O2 -ffp-contract=off for C, rustc -O (= 
   Output: 75517,33860
 
   Language                     Best ms (mean)   vs Python 3   Raw KB   Stripped KB
-  Python 3  (python3)              50 (50)        1.0x          n/a         n/a
-  C         (clang -O2)            116 (116)        0.4x          16          14
-  Rust      (rustc -O)             116 (116)        0.4x        4500         330
-  Archx     (archx -O2)            129 (129)        0.4x          16          14
+  Python 3  (python3)              34 (34)        1.0x          n/a         n/a
+  C         (clang -O2)            96 (96)        0.4x          16          14
+  Rust      (rustc -O)             97 (97)        0.4x        4500         330
+  Archx     (archx -O2)            111 (111)        0.3x          16          14
 
 2. Array loops & bounds checking (benchmarks/arrays*)
 -----------------------------------------------------
@@ -100,11 +100,11 @@ optimisation: python3 (CPython), clang -O2 -ffp-contract=off for C, rustc -O (= 
   Output: 57243166,348513
 
   Language                       Best ms (mean)   vs Python 3   Raw KB   Stripped KB
-  Python 3    (python3)              6112 (6120)        1.0x          n/a         n/a
-  C raw ptr   (unchecked -O2)        50 (51)        122.2x          16          14
-  C checked   (slice struct -O2)     50 (50)        122.2x          16          14
-  Rust        (safe Vec -O)          50 (50)        122.2x        4501         331
-  Archx       (safe [T] -O2)         78 (78)        78.4x          16          14
+  Python 3    (python3)              3838 (3853)        1.0x          n/a         n/a
+  C raw ptr   (unchecked -O2)        74 (75)        51.9x          16          14
+  C checked   (slice struct -O2)     74 (74)        51.9x          16          14
+  Rust        (safe Vec -O)          74 (74)        51.9x        4501         331
+  Archx       (safe [T] -O2)         79 (79)        48.6x          16          14
 
 3. Structs (SoA vs AoS), Regions & Prefix-SSO Strings (benchmarks/composite.*)
 ------------------------------------------------------------------------------
@@ -112,10 +112,10 @@ optimisation: python3 (CPython), clang -O2 -ffp-contract=off for C, rustc -O (= 
   Output: 14248875,421461999
 
   Language                       Best ms (mean)   vs Python 3   Raw KB   Stripped KB
-  Python 3  (python3)              1638 (1665)        1.0x          n/a         n/a
-  C         (AoS + malloc -O2)     22 (22)        74.5x          16          14
-  Rust      (Vec<Body> + String)   26 (26)        63.0x        4502         332
-  Archx     (SoA + region + SSO)   21 (21)        78.0x          16          14
+  Python 3  (python3)              948 (949)        1.0x          n/a         n/a
+  C         (AoS + malloc -O2)     31 (31)        30.6x          16          14
+  Rust      (Vec<Body> + String)   34 (34)        27.9x        4502         332
+  Archx     (SoA + region + SSO)   24 (24)        39.5x          16          14
 
 4. Floating-Point N-Body & OOP Methods in 1:1 Pythonic Syntax (benchmarks/nbody_float.*)
 ----------------------------------------------------------------------------------------
@@ -123,10 +123,10 @@ optimisation: python3 (CPython), clang -O2 -ffp-contract=off for C, rustc -O (= 
   Output: 11232960,3595406
 
   Language                       Best ms (mean)   vs Python 3   Raw KB   Stripped KB
-  Python 3  (python3)              4211 (4269)        1.0x          n/a         n/a
-  C         (AoS Body* -O2 -lm)    64 (64)        65.8x          16          14
-  Rust      (Vec<Body> -O)         65 (65)        64.8x        4502         332
-  Archx     (Pythonic class + SoA) 62 (64)        67.9x          20          18
+  Python 3  (python3)              2437 (2446)        1.0x          n/a         n/a
+  C         (AoS Body* -O2 -lm)    40 (40)        60.9x          16          14
+  Rust      (Vec<Body> -O)         40 (40)        60.9x        4502         332
+  Archx     (Pythonic class + SoA) 38 (38)        64.1x          20          18
 
 5. Planar SIMD Dict & Smart Adaptive Typing (benchmarks/dict_bench.* & dict_dynamic.*)
 --------------------------------------------------------------------------------------
@@ -134,11 +134,11 @@ optimisation: python3 (CPython), clang -O2 -ffp-contract=off for C, rustc -O (= 
   Output: 12163680,27629691796536
 
   Language                            Best ms (mean)   vs Python 3   Raw KB   Stripped KB
-  Python 3       (python3 built-in dict)  325 (326)        1.0x          n/a         n/a
-  C              (AoS open-addressing)    59 (60)        5.5x          16          14
-  Rust           (std::HashMap -O)        48 (48)        6.8x        4536         354
-  Archx Static   (Planar SIMD + region)   50 (50)        6.5x          24          22
-  Archx Dynamic  (%ArchxAny dict[any])    77 (77)        4.2x          52          50
+  Python 3       (python3 built-in dict)  205 (206)        1.0x          n/a         n/a
+  C              (AoS open-addressing)    51 (51)        4.0x          16          14
+  Rust           (std::HashMap -O)        35 (35)        5.9x        4536         354
+  Archx Static   (Planar SIMD + region)   36 (36)        5.7x          24          22
+  Archx Dynamic  (%ArchxAny dict[any])    52 (52)        3.9x          52          50
 
 6. 5-Way Full-Feature Tour (examples/comparison/full_tour.* -- v0.1.0 through v0.9.0)
 -------------------------------------------------------------------------------------
@@ -146,11 +146,11 @@ optimisation: python3 (CPython), clang -O2 -ffp-contract=off for C, rustc -O (= 
   Output: sim=7684989 dict_slice=2307705,nohtyp_smetsys_xhcra|tuple_opt=8,104,3543,10099,empty match_dispatch=33780000 pipeline=2665359250
 
   Language                                 Best ms (mean)   vs Python 3   Raw KB   Stripped KB
-  Python 3          (full_tour.py)             526 (526)        1.0x          n/a         n/a
-  Archx Pythonic    (1:1 == full_tour.py -O2)  41 (41)        12.8x          61          58
-  Archx Speed       (SoA + region + enum -O2)  17 (17)        30.9x          44          42
-  Clang C           (full_tour.c -O2 -lm)      13 (13)        40.5x          20          18
-  Rust              (full_tour.rs rustc -O)    19 (19)        27.7x        4565         377
+  Python 3          (full_tour.py)             303 (305)        1.0x          n/a         n/a
+  Archx Pythonic    (1:1 == full_tour.py -O2)  29 (29)        10.4x          61          58
+  Archx Speed       (SoA + region + enum -O2)  12 (12)        25.2x          44          42
+  Clang C           (full_tour.c -O2 -lm)      8 (8)        37.9x          20          18
+  Rust              (full_tour.rs rustc -O)    12 (12)        25.2x        4565         377
 
 7. Comprehensions, Generator Folds, zip & Inline Sorting (benchmarks/pipelines.* -- v0.9.0)
 -------------------------------------------------------------------------------------------
@@ -159,9 +159,9 @@ optimisation: python3 (CPython), clang -O2 -ffp-contract=off for C, rustc -O (= 
   Output: 5333140919445
 
   Language                                 Best ms (mean)   vs Python 3   Raw KB   Stripped KB
-  Python 3          (pipelines.py)             50 (50)        1.0x          n/a         n/a
-  Archx Pythonic    (1:1 == pipelines.py -O2)  9 (9)        5.6x          81          78
-  Clang C           (pipelines.c -O2)          10 (10)        5.0x          20          18
-  Rust              (pipelines.rs rustc -O)    8 (8)        6.2x        4582         399
+  Python 3          (pipelines.py)             34 (34)        1.0x          n/a         n/a
+  Archx Pythonic    (1:1 == pipelines.py -O2)  7 (7)        4.9x          81          78
+  Clang C           (pipelines.c -O2)          7 (7)        4.9x          20          18
+  Rust              (pipelines.rs rustc -O)    6 (6)        5.7x        4582         399
 
 saved -> /home/runner/work/Subagents/Subagents/ci/out/benchmarks.txt

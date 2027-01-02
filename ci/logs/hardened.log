@@ -11,14 +11,14 @@ clang:  clang-18
   functional output equality: 14 examples/benchmarks identical
   slowdown gate: best-of interleaved pairs (15, confirm 31), threshold <3.0% on CPU ms (wall shown for transparency)
   program                                                rel wall ms hard wall ms   rel CPU  hard CPU CPU delta  verdict
-  benchmarks/primes.archx.lang                               127.81      127.81    127.56    127.55   -0.00%  ok
-  benchmarks/arrays.archx.lang                                76.35       78.26     75.95     77.94   +2.62%  ok
-  benchmarks/composite.archx.lang                             20.50       20.95     20.30     20.76   +2.26%  ok
-  benchmarks/nbody_float.archx.lang                           60.51       60.49     60.22     60.20   -0.03%  ok
-  benchmarks/dict_bench.archx.lang                            49.01       49.10     48.74     48.88   +0.29%  ok
-  benchmarks/dict_dynamic.archx.lang                          75.85       77.02     75.64     76.81   +1.55%  ok
-  benchmarks/pipelines.archx.lang                              7.83        7.70      7.64      7.49   -1.90%  ok
-  examples/comparison/full_tour_pythonic.archx.lang           40.10       40.68     39.86     40.44   +1.45%  ok
-  examples/comparison/full_tour_speed.archx.lang              16.35       16.36     16.16     16.17   +0.04%  ok
-  worst measured hardened CPU slowdown: +2.62%
+  benchmarks/primes.archx.lang                               110.57      110.40    110.14    110.03   -0.10%  ok
+  benchmarks/arrays.archx.lang                                80.67       80.80     80.40     80.55   +0.19%  ok
+  benchmarks/composite.archx.lang                             23.49       23.49     23.36     23.37   +0.06%  ok
+  benchmarks/nbody_float.archx.lang                           37.25       37.05     37.06     36.77   -0.81%  ok
+  benchmarks/dict_bench.archx.lang                            35.10       35.28     34.93     35.12   +0.53%  ok
+  benchmarks/dict_dynamic.archx.lang                          52.22       52.02     51.95     51.82   -0.25%  ok
+  benchmarks/pipelines.archx.lang                              6.59        6.58      6.48      6.47   -0.20%  ok
+  examples/comparison/full_tour_pythonic.archx.lang           28.84       29.19     28.65     29.01   +1.26%  ok
+  examples/comparison/full_tour_speed.archx.lang              11.41       11.44     11.29     11.31   +0.13%  ok
+  worst measured hardened CPU slowdown: +1.26%
 hardened_check: OK
