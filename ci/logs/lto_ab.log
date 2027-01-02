@@ -1,17 +1,1 @@
-LTO A/B (AX-035) — archx 0.9.1
-host: Linux 7.0.0-1020-azure x86_64
-date: 2027-01-02T08:30:17Z
-runs per data point: 5 (median wall-clock ms, smaller is better)
-
-benchmark           lto=off   lto=thin   lto=full  thin vs off
-primes                  145        145        145        1.00x
-arrays                   92         93         93        0.99x
-composite                28         27         28        1.04x
-nbody_float              49         48         47        1.02x
-dict_bench               47         47         47        1.00x
-dict_dynamic             69         69         70        1.00x
-pipelines                10          9          9        1.11x
-crossmod                 86         44         46        1.95x
-
-crossmod: 50M calls of `util.score` defined in a separate module (benchmarks/crossmod/).
-Single-module suites are expected to be ~1.00x: one module is already whole-program to clang.
+error: archx binary not found at /home/runner/work/Subagents/Subagents/target/release/archx (set ARCHX=...)
