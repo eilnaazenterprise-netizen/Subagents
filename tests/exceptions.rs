@@ -804,6 +804,11 @@ print(len(fin_return()))
     link.arg(&obj).arg("-o").arg(&exe);
     if !cfg!(windows) {
         link.arg("-lm");
+    } else {
+        // E4 root cause: the IR calls `sprintf`, which the UCRT only exports through
+        // legacy_stdio_definitions.lib (its <stdio.h> version is inline). src/toolchain.rs
+        // adds the same flag to every MSVC-target archx link.
+        link.arg("-llegacy_stdio_definitions");
     }
     let linked = link.output().unwrap();
     if !linked.status.success() {
@@ -815,6 +820,8 @@ print(len(fin_return()))
         verbose.arg(&obj).arg("-o").arg(&exe);
         if !cfg!(windows) {
             verbose.arg("-lm");
+        } else {
+            verbose.arg("-llegacy_stdio_definitions");
         }
         let vout = verbose.output().unwrap();
         panic!(
