@@ -4,7 +4,7 @@ archx: /home/runner/work/Subagents/Subagents/target/release/archx
 description: Hardware-assisted AddressSanitizer using AArch64 top-byte-ignore (Linux AArch64, kernel 5.4+ tagged address ABI)
 flags: opt=-O1 compile=[-fsanitize=hwaddress -march=armv8-a -mllvm -hwasan-globals=0 -fno-omit-frame-pointer -g] link=[-fsanitize=hwaddress] env=HWASAN_OPTIONS=halt_on_error=1:exitcode=1
 cc: clang
-targets: 11; work: /tmp/archx-sanitizers-pa07hgax/hwasan
+targets: 11; work: /tmp/archx-sanitizers-tka7iliz/hwasan
 SELFTEST: PASS - planted hwasan finding caught (exit 1)
 == hwasan: examples/arrays.archx.lang ==
    binary marker present (166 matches)
@@ -39,7 +39,7 @@ CLEAN: benchmarks/dict_bench.archx.lang (exit 0, 0 findings)
 == hwasan: benchmarks/dict_dynamic.archx.lang ==
    binary marker present (166 matches)
 CLEAN: benchmarks/dict_dynamic.archx.lang (exit 0, 0 findings)
-SUMMARY: hwasan: 11/11 targets clean, 0 findings (4.5s)
+SUMMARY: hwasan: 11/11 targets clean, 0 findings (4.7s)
 STATUS: CLEAN
 == AX-098 sanitizer profile: shadow-call-stack ==
 host: aarch64-linux
@@ -47,7 +47,7 @@ archx: /home/runner/work/Subagents/Subagents/target/release/archx
 description: ShadowCallStack (AArch64): return addresses on a shadow stack in x18; Archx IR marks every function `shadowcallstack`. Compiler-rt has no runtime and Linux does not reserve x18, so execution requires the ci/sanitizers.py harness runtime (x18 init + x18-preserving libc call wrappers)
 flags: opt=-O1 compile=[-fsanitize=shadow-call-stack -ffixed-x18 -fno-omit-frame-pointer -g] link=[-fsanitize=shadow-call-stack -ffixed-x18] env=(none)
 cc: clang
-targets: 11; work: /tmp/archx-sanitizers-pa07hgax/shadow-call-stack
+targets: 11; work: /tmp/archx-sanitizers-tka7iliz/shadow-call-stack
 SELFTEST: PASS - ShadowCallStack instrumentation is verified per target via x18 assembly scan
 == shadow-call-stack: examples/arrays.archx.lang ==
    IR: `shadowcallstack` attribute on 17/17 definitions
@@ -93,58 +93,58 @@ CLEAN: benchmarks/dict_bench.archx.lang (exit 0, 0 findings (defines=37 marked=3
    IR: `shadowcallstack` attribute on 85/85 definitions
    SCS: 39 x18 save/restore instructions; wrapped 11 external symbols
 CLEAN: benchmarks/dict_dynamic.archx.lang (exit 0, 0 findings (defines=85 marked=85 x18_instructions=39))
-SUMMARY: shadow-call-stack: 11/11 targets clean, 0 findings (5.0s)
+SUMMARY: shadow-call-stack: 11/11 targets clean, 0 findings (5.1s)
 STATUS: CLEAN
 
 == sanitizer matrix summary ==
   hwasan               clean
   shadow-call-stack    clean
 harness exit code: 0
---- staging stamp (integrator) run=53273167910 attempt=1 ---
+--- staging stamp (integrator) run=53273912896 attempt=1 ---
 total 244
-drwxr-xr-x 2 runner runner  4096 Jan  2 08:38 .
-drwxr-xr-x 5 runner runner  4096 Jan  2 08:36 ..
--rw-r--r-- 1 runner runner   649 Jan  2 08:36 README.md
--rw-r--r-- 1 runner runner  1478 Jan  2 08:36 asan_lsan.log
--rw-r--r-- 1 runner runner    86 Jan  2 08:36 audit_proofs.log
--rw-r--r-- 1 runner runner  9479 Jan  2 08:36 benchmarks.log
--rw-r--r-- 1 runner runner   155 Jan  2 08:38 build-arm64.log
--rw-r--r-- 1 runner runner   240 Jan  2 08:36 build.log
--rw-r--r-- 1 runner runner  3600 Jan  2 08:36 cfi.log
--rw-r--r-- 1 runner runner    52 Jan  2 08:36 compat-gate.log
--rw-r--r-- 1 runner runner    61 Jan  2 08:36 compile-arrays.log
--rw-r--r-- 1 runner runner    87 Jan  2 08:36 compile-collections_dynamic.log
--rw-r--r-- 1 runner runner    77 Jan  2 08:36 compile-enums_matching.log
--rw-r--r-- 1 runner runner    67 Jan  2 08:36 compile-functions.log
--rw-r--r-- 1 runner runner    59 Jan  2 08:36 compile-hello.log
--rw-r--r-- 1 runner runner    53 Jan  2 08:36 compile-if.log
--rw-r--r-- 1 runner runner    59 Jan  2 08:36 compile-loops.log
--rw-r--r-- 1 runner runner    65 Jan  2 08:36 compile-pythonic.log
--rw-r--r-- 1 runner runner    79 Jan  2 08:36 compile-structs_regions.log
--rw-r--r-- 1 runner runner   614 Jan  2 08:36 conformance.log
--rw-r--r-- 1 runner runner   699 Jan  2 08:36 cross-targets.log
--rw-r--r-- 1 runner runner  2349 Jan  2 08:36 examples.log
--rw-r--r-- 1 runner runner     0 Jan  2 08:36 fmt-check.log
--rw-r--r-- 1 runner runner   524 Jan  2 08:36 hardened-cross.log
--rw-r--r-- 1 runner runner  1916 Jan  2 08:36 hardened.log
--rw-r--r-- 1 runner runner  2318 Jan  2 08:38 hwasan.log
--rw-r--r-- 1 runner runner  1748 Jan  2 08:36 leakcheck.log
--rw-r--r-- 1 runner runner   108 Jan  2 08:36 lto_ab.log
--rw-r--r-- 1 runner runner  2276 Jan  2 08:36 msan.log
--rw-r--r-- 1 runner runner  1128 Jan  2 08:36 perf_gate.log
--rw-r--r-- 1 runner runner    57 Jan  2 08:36 pgo_ab.log
--rw-r--r-- 1 runner runner    97 Jan  2 08:36 reproducibility.log
--rw-r--r-- 1 runner runner  3265 Jan  2 08:36 safe_stack.log
--rw-r--r-- 1 runner runner  6562 Jan  2 08:39 sanitizers-arm64-run.log
--rw-r--r-- 1 runner runner  6221 Jan  2 08:36 sanitizers-arm64.log
--rw-r--r-- 1 runner runner 14186 Jan  2 08:36 sanitizers-x86.log
--rw-r--r-- 1 runner runner  4072 Jan  2 08:39 shadow_call_stack.log
--rw-r--r-- 1 runner runner 35264 Jan  2 08:36 test.log
--rw-r--r-- 1 runner runner   694 Jan  2 08:37 toolchain-arm64.log
--rw-r--r-- 1 runner runner   507 Jan  2 08:36 toolchain.log
--rw-r--r-- 1 runner runner  2203 Jan  2 08:36 tsan.log
--rw-r--r-- 1 runner runner  2665 Jan  2 08:36 ubsan.log
--rw-r--r-- 1 runner runner   153 Jan  2 08:36 verify_ir.log
--rw-r--r-- 1 runner runner   329 Jan  2 08:36 warnings.log
--rw-r--r-- 1 runner runner  2656 Jan  2 08:36 zz-arm64-staging-proof.log
--rw-r--r-- 1 runner runner  4738 Jan  2 08:36 zz-save-debug.log
+drwxr-xr-x 2 runner runner  4096 Jan  2 08:46 .
+drwxr-xr-x 5 runner runner  4096 Jan  2 08:44 ..
+-rw-r--r-- 1 runner runner   649 Jan  2 08:44 README.md
+-rw-r--r-- 1 runner runner  1478 Jan  2 08:44 asan_lsan.log
+-rw-r--r-- 1 runner runner    86 Jan  2 08:44 audit_proofs.log
+-rw-r--r-- 1 runner runner  9479 Jan  2 08:44 benchmarks.log
+-rw-r--r-- 1 runner runner   155 Jan  2 08:46 build-arm64.log
+-rw-r--r-- 1 runner runner   240 Jan  2 08:44 build.log
+-rw-r--r-- 1 runner runner  3600 Jan  2 08:44 cfi.log
+-rw-r--r-- 1 runner runner    52 Jan  2 08:44 compat-gate.log
+-rw-r--r-- 1 runner runner    61 Jan  2 08:44 compile-arrays.log
+-rw-r--r-- 1 runner runner    87 Jan  2 08:44 compile-collections_dynamic.log
+-rw-r--r-- 1 runner runner    77 Jan  2 08:44 compile-enums_matching.log
+-rw-r--r-- 1 runner runner    67 Jan  2 08:44 compile-functions.log
+-rw-r--r-- 1 runner runner    59 Jan  2 08:44 compile-hello.log
+-rw-r--r-- 1 runner runner    53 Jan  2 08:44 compile-if.log
+-rw-r--r-- 1 runner runner    59 Jan  2 08:44 compile-loops.log
+-rw-r--r-- 1 runner runner    65 Jan  2 08:44 compile-pythonic.log
+-rw-r--r-- 1 runner runner    79 Jan  2 08:44 compile-structs_regions.log
+-rw-r--r-- 1 runner runner   614 Jan  2 08:44 conformance.log
+-rw-r--r-- 1 runner runner   699 Jan  2 08:44 cross-targets.log
+-rw-r--r-- 1 runner runner  2349 Jan  2 08:44 examples.log
+-rw-r--r-- 1 runner runner     0 Jan  2 08:44 fmt-check.log
+-rw-r--r-- 1 runner runner   524 Jan  2 08:44 hardened-cross.log
+-rw-r--r-- 1 runner runner  1916 Jan  2 08:44 hardened.log
+-rw-r--r-- 1 runner runner  2318 Jan  2 08:46 hwasan.log
+-rw-r--r-- 1 runner runner  1748 Jan  2 08:44 leakcheck.log
+-rw-r--r-- 1 runner runner   108 Jan  2 08:44 lto_ab.log
+-rw-r--r-- 1 runner runner  2276 Jan  2 08:44 msan.log
+-rw-r--r-- 1 runner runner  1128 Jan  2 08:44 perf_gate.log
+-rw-r--r-- 1 runner runner    57 Jan  2 08:44 pgo_ab.log
+-rw-r--r-- 1 runner runner    97 Jan  2 08:44 reproducibility.log
+-rw-r--r-- 1 runner runner  3265 Jan  2 08:44 safe_stack.log
+-rw-r--r-- 1 runner runner  6562 Jan  2 08:46 sanitizers-arm64-run.log
+-rw-r--r-- 1 runner runner  6221 Jan  2 08:44 sanitizers-arm64.log
+-rw-r--r-- 1 runner runner 14186 Jan  2 08:44 sanitizers-x86.log
+-rw-r--r-- 1 runner runner  4072 Jan  2 08:46 shadow_call_stack.log
+-rw-r--r-- 1 runner runner 35264 Jan  2 08:44 test.log
+-rw-r--r-- 1 runner runner   694 Jan  2 08:45 toolchain-arm64.log
+-rw-r--r-- 1 runner runner   507 Jan  2 08:44 toolchain.log
+-rw-r--r-- 1 runner runner  2203 Jan  2 08:44 tsan.log
+-rw-r--r-- 1 runner runner  2665 Jan  2 08:44 ubsan.log
+-rw-r--r-- 1 runner runner   153 Jan  2 08:44 verify_ir.log
+-rw-r--r-- 1 runner runner   329 Jan  2 08:44 warnings.log
+-rw-r--r-- 1 runner runner  2656 Jan  2 08:44 zz-arm64-staging-proof.log
+-rw-r--r-- 1 runner runner  4738 Jan  2 08:44 zz-save-debug.log

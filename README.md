@@ -10,7 +10,7 @@ Archx compiles Pythonic source code directly to **LLVM IR** (`clang -O2`), using
 > - **First-class functions, typed I/O errors, multi-file entry points & numeric spec (new in `v0.9.3`)**: **first-class function values and `Fn[...]` types** (named functions, lambdas, captures/closure environments, indirect calls, `apply(lambda x: x+1, 4)`, higher-order `map`/`filter`, `sorted(key=...)` with function values), **portable `IoError` + `Result`-returning `std.fs`/`std.io` `try_*` APIs** with legacy sentinel compatibility, **`if __name__ == "__main__"` multi-file entry-point model** (`archx run <module>`, imported modules skip `__main__`), and a **normative numeric semantics spec** with 60+ CPython differential edge cases and exact `round`/comparison/float-format fixes (no fast-math).
 > - **Compat exceptions (AX-047)**: `try`/`except`/`else`/`finally`, `except T as e`, bare/typed `raise`, a built-in exception hierarchy matched by ancestor masks, `finally` on `return`/`break`/`continue`/exceptions, and runtime failures (`ZeroDivisionError`, `IndexError`, `KeyError`, `ValueError`, `TypeError`, `AssertionError`, ...) lowered as explicit pending-exception CFG with deterministic RAII drops (no LLVM unwind tables/`setjmp`); uncaught exceptions print a CPython-shaped traceback to stderr and exit 1.
 > - **1:1 Pythonic syntax, algebraic types, pattern matching & collections**: `def`, `class` (`def __init__(self, ...):` + `self` methods), **zero-heap tuples & multiple returns** (`(a, b, c)` / `tuple[T1, T2]`, `lo, hi, total = analyze(xs)`, `a, b = b, a`, `for k, v in pairs:`), **unboxed `T | None` optionals & flow-sensitive narrowing** (`if x is not None:` / `if x is None: return` / `x + 1 if x is not None else -1`), **algebraic `enum` sum types & exhaustive Pythonic `match`/`case`** (`|`, `if` guards, tuple & variant destructuring), **Planar `<16 x i8>` SIMD `dict` & `set`**, **Pythonic slicing & negative indexing** (`xs[a:b:step]`, `s[::-1]`, `xs[-1]`), **Smart Two-Tier Adaptive Typing (`any`)**, top-level scripts & `if __name__ == "__main__":`, `float` (`f64`), `range`, `enumerate`, `f"..."`, `print(*args, sep=..., end=...)`, `input([prompt])`, `//`, `**`, `assert`, `pass`, and `with region:`.
-> - **Systems-grade performance & zero-UB safety**: **5.2×–65.0× faster than Python 3** on Suites 2–7, matching `-O2` C on Suites 3, 4, 5, 6 and 7 and `-O` Rust on 3, 4 and 5, beating both on Suite 3 (`ci/out/benchmarks.txt`; Suite 1 `primes` is Python-favourable by design and Archx is slower there) — including compiling **unchanged Python 3.10+ code (`examples/comparison/full_tour.py` == `full_tour_pythonic.archx.lang`, byte-for-byte identical!)** to run **10.1× faster than Python 3** (`39 ms` vs `393 ms`, against `clang -O2` `11 ms` and `rustc -O` `16 ms`), with `0` leaks verified across **11 targets under ASan + LSan** and **472 automated tests** (157 unit + 309 CLI + 2 conformance + 4 diagnostics) green on **Linux, macOS, and Windows**.
+> - **Systems-grade performance & zero-UB safety**: **5.2×–65.7× faster than Python 3** on Suites 2–7, matching `-O2` C on Suites 3, 4, 5, 6 and 7 and `-O` Rust on 3, 4 and 5, beating both on Suite 3 (`ci/out/benchmarks.txt`; Suite 1 `primes` is Python-favourable by design and Archx is slower there) — including compiling **unchanged Python 3.10+ code (`examples/comparison/full_tour.py` == `full_tour_pythonic.archx.lang`, byte-for-byte identical!)** to run **10.2× faster than Python 3** (`38 ms` vs `386 ms`, against `clang -O2` `10 ms` and `rustc -O` `16 ms`), with `0` leaks verified across **11 targets under ASan + LSan** and **472 automated tests** (157 unit + 309 CLI + 2 conformance + 4 diagnostics) green on **Linux, macOS, and Windows**.
 
 > **New here?** 139 conformance probes that are valid Python *and* valid Archx are measured against CPython (120 match CPython and 19 gaps carry coded xfails, 86.3% strict: the 95% AX-115 target is not yet met). See [`examples/comparison/`](examples/comparison/) for the 5-way `Python 3` / `Archx Pythonic` / `Archx Speed` / `C` / `Rust` showcase.
 
@@ -71,32 +71,32 @@ if idx is not None:                             # flow-sensitive narrowing: `idx
 | Suite | Implementation | Best ms (mean) | vs Python 3 | Stripped KB |
 |---|---|---:|---:|---:|
 | **1. Scalar (`primes`)** | Python 3 (`python3`) | **47 ms (47)** | 1.0× | n/a |
-|  | C (`clang -O2`) | 126 ms (126) | 0.4× | 14 KB |
-|  | Rust (`rustc -O`) | 126 ms (126) | 0.4× | 330 KB |
-|  | **Archx (`archx -O2`)** | 145 ms (145) | **0.3×** | **14 KB** |
-| **2. Arrays (`arrays`)** | Python 3 (`python3`) | 4,995 ms (5,007) | 1.0× | n/a |
-|  | C raw / checked (`clang -O2`) | **84 ms (84)** | 59.5× | 14 KB |
-|  | C checked, slice struct (`clang -O2`) | **84 ms (85)** | 59.5× | 14 KB |
-|  | Rust (safe `Vec` `-O`) | **84 ms (84)** | 59.5× | 331 KB |
-|  | **Archx (safe `list[T]` `-O2`)** | 93 ms (93) | **53.7×** | **14 KB** |
-| **3. Composite (`composite`)** | Python 3 (`python3`) | 1,277 ms (1,287) | 1.0× | n/a |
-|  | C (`AoS + malloc/strcmp -O2`) | 38 ms (39) | 33.6× | 14 KB |
-|  | Rust (`Vec<Body> + String -O`) | 43 ms (43) | 29.7× | 332 KB |
-|  | **Archx (`SoA + region + SSO -O2`)** | **28 ms (28)** | **45.6×** | **14 KB** |
-| **4. Pythonic Float N-Body (`nbody_float`)** | Python 3 (`python3`) | 3,184 ms (3,219) | 1.0× | n/a |
-|  | C (`AoS Body* -O2 -lm`) | 52 ms (52) | 61.2× | 14 KB |
-|  | Rust (`Vec<Body> -O`) | 52 ms (52) | 61.2× | 332 KB |
-|  | **Archx (`Pythonic class + SoA -O2`)** | **49 ms (49)** | **65.0×** | **18 KB** |
-| **5. Planar SIMD Dict (`dict_bench`)** | Python 3 (built-in C `dict`) | 271 ms (271) | 1.0× | n/a |
-|  | C (`AoS open-addressing -O2`) | 68 ms (69) | 4.0× | 14 KB |
-|  | Rust (`std::HashMap` `-O`) | **46 ms (47)** | 5.9× | 354 KB |
-|  | **Archx Static (`Planar SIMD + region`)** | 47 ms (47) | **5.8×** | **22 KB** |
-|  | **Archx Dynamic (`%ArchxAny dict[any]`)** | 69 ms (69) | **3.9×** | **50 KB** |
-| **6. 5-Way Full-Feature Tour (`full_tour`)** | Python 3 (`full_tour.py`) | 393 ms (397) | 1.0× | n/a |
-|  | **Archx Pythonic (`1:1 == full_tour.py`)** | 39 ms (39) | **10.1×** | **58 KB** |
-|  | **Archx Speed (`SoA + region + enum`)** | 16 ms (16) | **24.6×** | **42 KB** |
-|  | Clang C (`full_tour.c -O2 -lm`) | **11 ms (11)** | 35.7× | 18 KB |
-|  | Rust (`full_tour.rs` `rustc -O`) | 16 ms (16) | 24.6× | 377 KB |
+|  | C (`clang -O2`) | 123 ms (124) | 0.4× | 14 KB |
+|  | Rust (`rustc -O`) | 125 ms (125) | 0.4× | 330 KB |
+|  | **Archx (`archx -O2`)** | 143 ms (144) | **0.3×** | **14 KB** |
+| **2. Arrays (`arrays`)** | Python 3 (`python3`) | 4,961 ms (4,967) | 1.0× | n/a |
+|  | C raw / checked (`clang -O2`) | **82 ms (83)** | 60.5× | 14 KB |
+|  | C checked, slice struct (`clang -O2`) | **82 ms (83)** | 60.5× | 14 KB |
+|  | Rust (safe `Vec` `-O`) | 83 ms (83) | 59.8× | 331 KB |
+|  | **Archx (safe `list[T]` `-O2`)** | 92 ms (95) | **53.9×** | **14 KB** |
+| **3. Composite (`composite`)** | Python 3 (`python3`) | 1,257 ms (1,261) | 1.0× | n/a |
+|  | C (`AoS + malloc/strcmp -O2`) | 38 ms (38) | 33.1× | 14 KB |
+|  | Rust (`Vec<Body> + String -O`) | 43 ms (43) | 29.2× | 332 KB |
+|  | **Archx (`SoA + region + SSO -O2`)** | **27 ms (27)** | **46.6×** | **14 KB** |
+| **4. Pythonic Float N-Body (`nbody_float`)** | Python 3 (`python3`) | 3,088 ms (3,113) | 1.0× | n/a |
+|  | C (`AoS Body* -O2 -lm`) | 51 ms (51) | 60.5× | 14 KB |
+|  | Rust (`Vec<Body> -O`) | 51 ms (51) | 60.5× | 332 KB |
+|  | **Archx (`Pythonic class + SoA -O2`)** | **47 ms (48)** | **65.7×** | **18 KB** |
+| **5. Planar SIMD Dict (`dict_bench`)** | Python 3 (built-in C `dict`) | 269 ms (270) | 1.0× | n/a |
+|  | C (`AoS open-addressing -O2`) | 67 ms (68) | 4.0× | 14 KB |
+|  | Rust (`std::HashMap` `-O`) | **46 ms (46)** | 5.8× | 354 KB |
+|  | **Archx Static (`Planar SIMD + region`)** | 47 ms (47) | **5.7×** | **22 KB** |
+|  | **Archx Dynamic (`%ArchxAny dict[any]`)** | 68 ms (68) | **4.0×** | **50 KB** |
+| **6. 5-Way Full-Feature Tour (`full_tour`)** | Python 3 (`full_tour.py`) | 386 ms (388) | 1.0× | n/a |
+|  | **Archx Pythonic (`1:1 == full_tour.py`)** | 38 ms (38) | **10.2×** | **58 KB** |
+|  | **Archx Speed (`SoA + region + enum`)** | 15 ms (15) | **25.7×** | **42 KB** |
+|  | Clang C (`full_tour.c -O2 -lm`) | **10 ms (10)** | 38.6× | 18 KB |
+|  | Rust (`full_tour.rs` `rustc -O`) | 16 ms (16) | 24.1× | 377 KB |
 | **7. Comprehensions, Generators, `zip` & Inline Sorting (`pipelines`)** | Python 3 (`pipelines.py`) | 47 ms (47) | 1.0× | n/a |
 |  | **Archx Pythonic (`1:1 == pipelines.py`)** | **9 ms (9)** | **5.2×** | **78 KB** |
 |  | Clang C (`pipelines.c -O2`) | 10 ms (10) | 4.7× | 18 KB |
