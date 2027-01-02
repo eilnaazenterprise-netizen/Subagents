@@ -1,0 +1,2 @@
+== verifying emitted IR for every example, benchmark and runtime corpus ==
+verified 58 modules (runtime corpus: 9, committed ci/out .ll: 27), 0 failures

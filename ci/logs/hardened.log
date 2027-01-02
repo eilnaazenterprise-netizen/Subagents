@@ -1,0 +1,24 @@
+== AX-097 hardened profile verification (full) ==
+archx:  /home/runner/work/Archx-lang/Archx-lang/target/release/archx
+host:   x86_64-linux
+clang:  clang-18
+  [IR] target-aware hardening attributes/module flags and proof invariants
+  [argv] ARCHX_TRACE=1 shows the hardening flags reaching clang
+  [runtime] hardened build runs and AX-002 integer overflow traps
+  [artifact] stack-canary object + PIE/RELRO/CET/ASLR headers
+  [project] `archx build/test --profile hardened`
+  [suites+bench] hardened output equality and slowdown gate
+  functional output equality: 14 examples/benchmarks identical
+  slowdown gate: best-of interleaved pairs (15, confirm 31), threshold <3.0% on CPU ms (wall shown for transparency)
+  program                                                rel wall ms hard wall ms   rel CPU  hard CPU CPU delta  verdict
+  benchmarks/primes.archx.lang                               110.71      110.64    110.23    110.21   -0.01%  ok
+  benchmarks/arrays.archx.lang                                80.13       79.78     79.74     79.46   -0.35%  ok
+  benchmarks/composite.archx.lang                             23.39       23.34     23.25     23.20   -0.18%  ok
+  benchmarks/nbody_float.archx.lang                           36.50       36.41     36.18     36.12   -0.16%  ok
+  benchmarks/dict_bench.archx.lang                            35.08       35.43     34.90     35.25   +0.99%  ok
+  benchmarks/dict_dynamic.archx.lang                          52.41       52.49     52.11     52.18   +0.12%  ok
+  benchmarks/pipelines.archx.lang                              6.62        6.57      6.50      6.46   -0.65%  ok
+  examples/comparison/full_tour_pythonic.archx.lang           28.96       29.28     28.75     29.10   +1.20%  ok
+  examples/comparison/full_tour_speed.archx.lang              11.37       11.37     11.24     11.26   +0.16%  ok
+  worst measured hardened CPU slowdown: +1.20%
+hardened_check: OK
