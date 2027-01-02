@@ -1,6 +1,6 @@
 # Errors — todo board (actual progress from CI evidence)
 
-_Last verified: 2027-01-01 (`a76105c`). Tick an item only from a fresh GitHub
+_Last verified: 2027-01-02 (`6f0d3fd`, run `53264376896`). Tick an item only from a fresh GitHub
 Actions run whose save commit names the pushed sha and whose logs changed.
 **Open = unticked. Completed = ticked and moved out of the open list.**
 Evidence key: `ci/trigger` bump → Actions run → `save-ci-records` commit →
@@ -33,34 +33,34 @@ committed `ci/logs/*`, `ci/test-history/v0.9.1/*-test.log`,
 
 ## Open now
 
-- [ ] **E2. TSan instrumentation self-test intermittently fails on the runner**
-  - Evidence: `SELFTEST: FAIL / STATUS: FAIL`, 0 of 11 Archx targets run, in
-    runs `53097629501`, `53099999436`, `53100508563`, `53108784057`; PASS/CLEAN
-    in `53088388322`, `53106696304`, `53107879968`. The self-test compiles a
-    planted probe with the runner clang directly — no Archx target executes.
-  - Treatment: infrastructure flake unless a run proves otherwise. Do not
-    weaken the gate or attribute it to compiler code without target evidence.
-  - Done when: a fresh sanitizer step reports `SELFTEST: PASS` and
-    `STATUS: CLEAN` (11/11) in a run that also completes the downstream steps.
-- [ ] **E4. Windows ASan exception-unwind test fails to link (exit 1120)**
-  - Evidence: fresh `windows-test.log` (run `53250852981`) —
-    `asan_exception_unwind_is_clean_when_available ... FAILED` at
-    `tests/exceptions.rs:809`: `clang: error: linker command failed with
-    exit code 1120` when linking a standalone exception-stress object with
-    `-fsanitize=address` (test harness calls clang directly; no pow involved).
-    Reproduced in the errors builder's runs `53247341605`+. Previously masked
-    because the Windows job died earlier (LNK1227, then probe 121).
-  - Cause: **undiagnosed** — likely MSVC/ASan runtime availability or link
-    flags on the windows-2022 runner (needs a `-v` link capture). Do not
-    guess: capture the exact unresolved symbols first.
-  - Done when: the test links and passes on Windows, or is gated with a
-    recorded, evidence-based skip (like the macOS LeakSanitizer caveat).
-- [ ] **E3. Full-CI-green freeze gate** (release gate, blocked by E2 + E4)
-  - Done when: one post-E1 run shows Linux, macOS, and Windows jobs all
-    success (tests, AX-004, AX-009, conformance, sanitizers, benchmarks),
-    then `ROADMAP.md` Phase 3 can be ticked.
-
 ## Completed — moved out of the open list
+
+- [x] **E3. Full-CI-green freeze gate** — one post-E1 run with every job green:
+      run `53264376896` (pushed sha `bc6bd3f`, save commit `6f0d3fd`, logs
+      changed). build-and-test (Linux, 472 tests, AX-004 warnings 0, AX-009
+      `verified 58 modules, 0 failures`, benchmarks step), cross-platform
+      macOS and Windows, sanitizers-arm64, cross-targets, conformance 3.11/3.12/
+      3.13 and conformance-report (`TARGET_MET`, 135 matched / 4 xfail) all
+      `success`; `continue-on-error` is not used anywhere in `ci.yml`.
+      `ROADMAP.md` Phase 3 tick is left to the integrator (not edited here).
+- [x] **E4. Windows ASan exception-unwind test fails to link (exit 1120)** —
+      trace (run `53256895344`, verbose re-run): the only unresolved symbol was
+      `sprintf`, which the UCRT exports only via `legacy_stdio_definitions.lib`;
+      fixed with that library on Windows. Then the exe exited
+      `0xC0000135` (DLL not found: `clang_rt.asan_dynamic-x86_64.dll` not on
+      PATH; run `53258270708`), fixed by adding the runtime dir to PATH for
+      the run. Then `detect_leaks is not supported on this platform` (run
+      `53259361906`): evidence-based LeakSanitizer skip on Windows, the same
+      caveat as macOS; ASan error, stdout and exit-status checks still run.
+      Target test `ok` on Windows in `53260281999`; Windows exceptions suite
+      6/6 in run `53264376896`. The same fixes applied to `tests/ffi.rs` and
+      the other clang-linking tests.
+- [x] **E2. TSan instrumentation self-test intermittently fails on the runner**
+      — `SELFTEST: PASS - planted tsan finding caught (exit 66)` and
+      `STATUS: CLEAN` (tsan `11/11 targets clean, 0 findings`) in six
+      consecutive saved runs on this branch, the last being
+      `53264376896` (save `6f0d3fd`), with all downstream steps completing.
+      No TSan gate was weakened; the harness is unchanged from `27f9b32`.
 
 - [x] **AX-009 committed-IR `range(...)` attributes** — downgraded in
       `8d88a9e`; run `53088388322` **58 modules, 0 failures**; still 0 in the
