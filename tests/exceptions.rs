@@ -806,11 +806,28 @@ print(len(fin_return()))
         link.arg("-lm");
     }
     let linked = link.output().unwrap();
-    assert!(
-        linked.status.success(),
-        "clang failed to link exception stress test:\n{}",
-        norm(&linked.stderr)
-    );
+    if !linked.status.success() {
+        // E4 diagnostics: the MSVC linker (driven by clang on Windows) writes its LNK* lines
+        // (unresolved externals, missing libraries) to stdout, so capture both streams plus a
+        // `-v` re-run that shows the exact linker invocation.
+        let mut verbose = Command::new(&clang);
+        verbose.arg("-v").arg("-fsanitize=address");
+        verbose.arg(&obj).arg("-o").arg(&exe);
+        if !cfg!(windows) {
+            verbose.arg("-lm");
+        }
+        let vout = verbose.output().unwrap();
+        panic!(
+            "clang failed to link exception stress test (status {:?}):\nstdout: {}\nstderr: {}\n\
+             --- verbose re-run (status {:?}) stdout: {}\n--- verbose stderr: {}",
+            linked.status.code(),
+            norm(&linked.stdout),
+            norm(&linked.stderr),
+            vout.status.code(),
+            norm(&vout.stdout),
+            norm(&vout.stderr),
+        );
+    }
     // LeakSanitizer is unsupported on macOS (its runtime aborts on detect_leaks=1);
     // the unwind-cleanliness checks below still run there.
     let asan_options = if cfg!(target_os = "macos") {
