@@ -1,3 +1,5 @@
+hardened_check: FAIL: hardened slowdown exceeded the 3% acceptance gate:
+  benchmarks/composite.archx.lang: hardened 6.46% slower CPU (release 11.29, hardened 12.02; wall 11.40->12.14 ms)
 == AX-097 hardened profile verification (full) ==
 archx:  /home/runner/work/Subagents/Subagents/target/release/archx
 host:   x86_64-linux
@@ -11,14 +13,13 @@ clang:  clang-18
   functional output equality: 14 examples/benchmarks identical
   slowdown gate: best-of interleaved pairs (15, confirm 31), threshold <3.0% on CPU ms (wall shown for transparency)
   program                                                rel wall ms hard wall ms   rel CPU  hard CPU CPU delta  verdict
-  benchmarks/primes.archx.lang                               112.57      112.61    112.27    112.29   +0.02%  ok
-  benchmarks/arrays.archx.lang                                67.33       69.13     66.99     68.80   +2.71%  ok
-  benchmarks/composite.archx.lang                             17.94       17.93     17.74     17.73   -0.09%  ok
-  benchmarks/nbody_float.archx.lang                           51.02       50.90     50.72     50.59   -0.25%  ok
-  benchmarks/dict_bench.archx.lang                            39.35       39.37     39.06     39.08   +0.06%  ok
-  benchmarks/dict_dynamic.archx.lang                          60.88       61.16     60.61     60.88   +0.46%  ok
-  benchmarks/pipelines.archx.lang                              7.44        7.42      7.28      7.28   -0.00%  ok
-  examples/comparison/full_tour_pythonic.archx.lang           33.40       32.77     33.18     32.50   -2.04%  ok
-  examples/comparison/full_tour_speed.archx.lang              13.51       13.51     13.33     13.33   +0.01%  ok
-  worst measured hardened CPU slowdown: +2.71%
-hardened_check: OK
+  benchmarks/primes.archx.lang                                92.16       92.28     91.84     91.98   +0.15%  ok
+  benchmarks/arrays.archx.lang                                53.45       53.28     53.15     53.02   -0.25%  ok
+  benchmarks/composite.archx.lang                             11.40       12.14     11.29     12.02   +6.46%  FAIL >3.0% (confirmed on 31 pairs)
+  benchmarks/nbody_float.archx.lang                           35.59       35.56     35.46     35.39   -0.19%  ok
+  benchmarks/dict_bench.archx.lang                            29.82       30.05     29.70     29.95   +0.84%  ok
+  benchmarks/dict_dynamic.archx.lang                          44.20       44.41     44.05     44.18   +0.29%  ok
+  benchmarks/pipelines.archx.lang                              5.64        5.58      5.55      5.50   -1.03%  ok
+  examples/comparison/full_tour_pythonic.archx.lang           23.61       23.60     23.51     23.51   +0.01%  ok
+  examples/comparison/full_tour_speed.archx.lang              10.32       10.27     10.23     10.17   -0.60%  ok
+  worst measured hardened CPU slowdown: +6.46%

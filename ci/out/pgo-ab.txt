@@ -6,7 +6,7 @@ runs per point: 15 (interleaved baseline/PGO; best and mean wall-clock ms, small
 acceptance bar: >= 5% gain on full_tour
 
 benchmark               base best   pgo best  best gain  base mean   pgo mean  byte-identical
-full_tour_speed                14         14     +0.00%         14         14  yes
-full_tour_pythonic             34         34     +0.00%         34         34  yes
+full_tour_speed                10         10     +0.00%         10         10  yes
+full_tour_pythonic             24         23     +4.17%         24         24  yes
 
 pipeline: archx <src> --pgo=generate -> training run -> llvm-profdata merge -> archx <src> --pgo=use
