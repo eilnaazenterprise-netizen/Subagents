@@ -845,10 +845,29 @@ print(len(fin_return()))
     let run = Command::new(&exe).env("ASAN_OPTIONS", asan_options).output().unwrap();
     let stdout = norm(&run.stdout);
     let stderr = norm(&run.stderr);
-    assert!(
-        run.status.success(),
-        "exception stress failed under ASan:\nstdout: {stdout}\nstderr: {stderr}"
-    );
+    if !run.status.success() {
+        // E4 diagnostics: an exit with no stdout/stderr usually means the loader rejected the
+        // exe before `main` (e.g. STATUS_DLL_NOT_FOUND 0xC0000135). Record the raw status and
+        // which ASan runtime files the host clang ships next to its resource dir.
+        let resource = Command::new(&clang)
+            .arg("-print-resource-dir")
+            .output()
+            .map(|o| norm(&o.stdout).trim().to_string())
+            .unwrap_or_default();
+        let asan_files: Vec<String> = fs::read_dir(Path::new(&resource).join("lib").join("windows"))
+            .map(|rd| {
+                rd.filter_map(|e| e.ok())
+                    .map(|e| e.file_name().to_string_lossy().into_owned())
+                    .filter(|n| n.contains("asan"))
+                    .collect()
+            })
+            .unwrap_or_default();
+        panic!(
+            "exception stress failed under ASan (status {:?}):\nstdout: {stdout}\nstderr: {stderr}\n\
+             resource dir: {resource}\nasan runtime files in lib/windows: {asan_files:?}",
+            run.status
+        );
+    }
     for bad in ["AddressSanitizer", "LeakSanitizer", "ERROR:"] {
         assert!(!stderr.contains(bad), "sanitizer reported `{bad}`:\n{stderr}");
     }
