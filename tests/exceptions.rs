@@ -842,7 +842,25 @@ print(len(fin_return()))
     } else {
         "detect_leaks=1:halt_on_error=1"
     };
-    let run = Command::new(&exe).env("ASAN_OPTIONS", asan_options).output().unwrap();
+    // E4 root cause: on Windows the ASan-instrumented exe links clang_rt.asan_dynamic-x86_64.dll,
+    // which the LLVM installer ships in <resource-dir>/lib/windows and does not put on PATH.
+    // The loader then fails before main with STATUS_DLL_NOT_FOUND (0xC0000135 = exit 3221225781,
+    // run 53258270708), so nothing is printed. Add that directory to PATH for this run only.
+    let mut run_cmd = Command::new(&exe);
+    run_cmd.env("ASAN_OPTIONS", asan_options);
+    if cfg!(windows) {
+        let resource = Command::new(&clang)
+            .arg("-print-resource-dir")
+            .output()
+            .map(|o| norm(&o.stdout).trim().to_string())
+            .unwrap_or_default();
+        let dll_dir = Path::new(&resource).join("lib").join("windows");
+        let mut path = dll_dir.as_os_str().to_owned();
+        path.push(";");
+        path.push(std::env::var_os("PATH").unwrap_or_default());
+        run_cmd.env("PATH", path);
+    }
+    let run = run_cmd.output().unwrap();
     let stdout = norm(&run.stdout);
     let stderr = norm(&run.stderr);
     if !run.status.success() {
