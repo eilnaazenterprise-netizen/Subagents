@@ -7,101 +7,101 @@ Thread model: posix
 InstalledDir: /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin
 --- warning gate ---
 [1m[92m   Compiling[0m archx v0.9.1 (/Users/runner/work/Subagents/Subagents)
-[1m[92m    Finished[0m `dev` profile [unoptimized + debuginfo] target(s) in 22.26s
+[1m[92m    Finished[0m `dev` profile [unoptimized + debuginfo] target(s) in 16.49s
 --- cargo test ---
 [1m[92m   Compiling[0m archx v0.9.1 (/Users/runner/work/Subagents/Subagents)
-[1m[92m    Finished[0m `test` profile [unoptimized + debuginfo] target(s) in 21.63s
+[1m[92m    Finished[0m `test` profile [unoptimized + debuginfo] target(s) in 18.23s
 [1m[92m     Running[0m unittests src/main.rs (target/debug/build/archx/b1246682eebfb27e/out/archx-b1246682eebfb27e)
 
 running 157 tests
-test check::tests::xfail_markers_require_a_reason ... ok
 test check::tests::exit_codes_distinguish_pass_fail_and_cannot_compare ... ok
+test check::tests::xfail_markers_require_a_reason ... ok
 test check::tests::only_a_predicted_difference_gets_a_rule_name ... ok
 test check::tests::xml_escaping_keeps_the_document_legal ... ok
-test codegen::proofs::tests::audit_accepts_proven_flags_and_emits_metadata ... ok
 test codegen::proofs::tests::proof_kind_labels_cover_all_seven_variants ... ok
+test codegen::proofs::tests::audit_accepts_proven_flags_and_emits_metadata ... ok
 test codegen::proofs::tests::audit_rejects_unproven_flags_and_malformed_markers ... ok
 test codegen::prune::tests::keeps_reachable_helpers_and_drops_dead_ones ... ok
-test codegen::tests::adaptive_engine_specializes_static_dict_without_any_overhead ... ok
 test codegen::tests::ax094_compat_loop_list_uses_stack_storage ... ok
 test codegen::tests::ax094_escaping_list_stays_on_heap ... ok
+test codegen::tests::adaptive_engine_specializes_static_dict_without_any_overhead ... ok
 test codegen::tests::ax094_stack_promotes_non_escaping_fixed_list ... ok
+test codegen::tests::ax094_region_promotes_dynamic_list_and_string_with_return_proof ... ok
 test codegen::tests::bounded_loop_proofs_are_attached_to_ir_and_metadata ... ok
 test codegen::tests::bounds_check_emitted_for_unproven_dynamic_index ... ok
-test codegen::tests::bounds_checks_elided_for_proven_range_and_sized_arrays ... ok
 test codegen::tests::compile_time_rejects_constant_oob_and_negative_repeat ... ok
-test codegen::tests::ax094_region_promotes_dynamic_list_and_string_with_return_proof ... ok
+test codegen::tests::bounds_checks_elided_for_proven_range_and_sized_arrays ... ok
 test codegen::tests::emitted_runtime_helpers_are_all_referenced ... ok
+test codegen::tests::adaptive_engine_promotes_mixed_literals_and_rebinding_to_any ... ok
 test codegen::tests::lowers_hello_world_to_llvm_ir ... ok
-test codegen::tests::lowers_recursion_and_arithmetic_with_fastcc ... ok
 test codegen::tests::lto_hidden_visibility_marks_exported_symbols ... ok
 test codegen::tests::mangled_names_are_module_qualified_stable_and_unambiguous ... ok
-test codegen::tests::monomorphized_definitions_have_canonical_order ... ok
+test codegen::tests::lowers_recursion_and_arithmetic_with_fastcc ... ok
 test codegen::tests::non_exhaustive_enum_match_and_oob_tuple_index_are_rejected ... ok
-test codegen::tests::adaptive_engine_promotes_mixed_literals_and_rebinding_to_any ... ok
-test codegen::tests::pub_fn_gets_external_linkage_and_a_module_qualified_name ... ok
 test codegen::tests::overflow_assume_never_emits_nsw ... ok
+test codegen::tests::pub_fn_gets_external_linkage_and_a_module_qualified_name ... ok
+test codegen::tests::monomorphized_definitions_have_canonical_order ... ok
 test codegen::tests::region_rejects_escape_to_outer_variable ... ok
 test codegen::tests::safety_opt_out_is_marked_separately_from_proofs ... ok
+test codegen::tests::pythonic_float_soa_range_methods_and_io_lower_cleanly ... ok
 test codegen::tests::safety_opt_outs_remove_the_checks_in_that_function_only ... ok
 test codegen::tests::source_filename_names_the_module_and_escapes_safely ... ok
-test codegen::tests::sso_strings_and_soa_structs_lower_cleanly ... ok
 test codegen::tests::the_module_name_qualifies_every_emitted_symbol ... ok
-test codegen::tests::tuples_optionals_enums_and_match_compile_without_any_overhead ... ok
-test codegen::tests::pythonic_float_soa_range_methods_and_io_lower_cleanly ... ok
+test codegen::tests::sso_strings_and_soa_structs_lower_cleanly ... ok
 test diagnose::tests::every_rule_names_a_real_code ... ok
+test diagnose::tests::representative_messages_get_their_area ... ok
 test diagnose::tests::rules_are_ordered_specific_before_general ... ok
 test diagnose::tests::unclassified_messages_stay_unclassified ... ok
-test diagnose::tests::representative_messages_get_their_area ... ok
 test dialect::tests::a_second_directive_is_rejected ... ok
-test dialect::tests::field_order_and_spacing_do_not_matter ... ok
 test dialect::tests::directive_text_inside_a_triple_quoted_string_is_not_a_second_directive ... ok
+test dialect::tests::field_order_and_spacing_do_not_matter ... ok
 test dialect::tests::malformed_directives_are_errors ... ok
 test dialect::tests::ordinary_comments_are_not_directives ... ok
 test dialect::tests::parses_both_dialects ... ok
+test dialect::tests::the_fix_it_is_only_offered_when_it_is_provably_right ... ok
 test dialect_rules::tests::a_row_that_claims_to_diverge_actually_does ... ok
 test dialect_rules::tests::all_lists_every_rule_exactly_once ... ok
 test dialect_rules::tests::every_rule_is_decided_for_both_dialects ... ok
-test dialect::tests::the_fix_it_is_only_offered_when_it_is_provably_right ... ok
 test dialect_rules::tests::the_matrix_is_complete_and_enforcement_flags_are_honest ... ok
 test dialect_rules::tests::the_safety_relevant_rules_never_permit_wrapping_in_compat ... ok
 test error_codes::tests::codes_are_unique_and_well_formed ... ok
 test error_codes::tests::codes_round_trip_through_parse ... ok
 test error_codes::tests::error_codes_doc_matches_the_registry ... ok
-test error_codes::tests::explain_wraps_long_lines ... ok
+test codegen::tests::tuples_optionals_enums_and_match_compile_without_any_overhead ... ok
+test error_codes::tests::every_code_has_an_explain_entry ... ok
 test exceptions::tests::hierarchy_masks_follow_parents ... ok
 test exceptions::tests::names_round_trip ... ok
 test explain_perf::tests::a_clean_program_produces_no_notes ... ok
-test error_codes::tests::every_code_has_an_explain_entry ... ok
+test error_codes::tests::explain_wraps_long_lines ... ok
 test explain_perf::tests::min_tier_filters_by_cost_and_notes_are_deterministic ... ok
 test explain_perf::tests::no_fix_ever_trades_a_safety_check_for_speed ... ok
 test explain_perf::tests::the_four_named_constructs_each_get_a_specific_actionable_note ... ok
 test fmt::tests::bracket_continuation_indentation_is_canonical_and_idempotent ... ok
 test fmt::tests::canonical_spacing_and_four_space_indentation ... ok
+test explain_perf::tests::proofs_are_rendered_by_explain_perf ... ok
 test fmt::tests::comments_and_blank_lines_are_preserved_canonically ... ok
 test fmt::tests::comments_inside_blocks_reindent_with_their_block ... ok
-test explain_perf::tests::proofs_are_rendered_by_explain_perf ... ok
-test fmt::tests::compat_constructs_and_spacing_categories ... ok
 test fmt::tests::crlf_outside_strings_normalizes_but_string_bytes_are_kept ... ok
 test fmt::tests::dialect_marker_line_1_is_byte_for_byte_preserved ... ok
+test fmt::tests::compat_constructs_and_spacing_categories ... ok
 test fmt::tests::multiline_strings_and_fstrings_are_verbatim ... ok
 test fmt::tests::plain_python_without_directive_formats_as_compat ... ok
-test fmt::tests::syntax_errors_are_reported_and_not_formatted ... ok
 test fmt::tests::native_constructs_keep_their_dialect_syntax ... ok
-test fmt::tests::token_merging_and_cpython_number_attribute_edge_cases ... ok
+test fmt::tests::syntax_errors_are_reported_and_not_formatted ... ok
 test interface::tests::editing_a_body_does_not_change_the_interface ... ok
+test fmt::tests::token_merging_and_cpython_number_attribute_edge_cases ... ok
 test interface::tests::editing_a_signature_changes_the_hash ... ok
 test interface::tests::generic_templates_and_layouts_serialize_as_written ... ok
 test interface::tests::literals_render_as_source_spelling ... ok
-test interface::tests::rendering_is_deterministic ... ok
 test interface::tests::only_pub_definitions_appear ... ok
+test interface::tests::rendering_is_deterministic ... ok
+test lexer::tests::array_elif_and_compound_assign_tokens ... ok
 test interface::tests::runtime_defaults_do_not_corrupt_the_signature_line ... ok
 test lexer::tests::comments_and_blank_lines_are_ignored ... ok
-test lexer::tests::array_elif_and_compound_assign_tokens ... ok
 test lexer::tests::comparison_and_boolean_tokens ... ok
 test lexer::tests::equality_operators ... ok
-test lexer::tests::indents_and_dedents ... ok
 test lexer::tests::leading_dot_floats ... ok
+test lexer::tests::indents_and_dedents ... ok
 test lexer::tests::loop_tokens ... ok
 test lexer::tests::python_escape_sequences ... ok
 test lexer::tests::pythonic_keywords_floats_underscores_and_fstrings ... ok
@@ -123,20 +123,20 @@ test parser::tests::empty_proof_is_rejected ... ok
 test parser::tests::fn_is_a_keyword_and_rejects_expression_position ... ok
 test parser::tests::fn_keyword_defines_a_function_in_both_dialects ... ok
 test parser::tests::methods_accept_decorators_too ... ok
-test codegen::tests::every_runtime_feature_lowers_to_ir ... ok
 test parser::tests::opt_out_without_unsafe_marker_is_e0803 ... ok
 test parser::tests::parses_arrays_indexing_and_compound_assign ... ok
 test parser::tests::parses_booleans_and_comparisons ... ok
 test parser::tests::parses_elif_chain ... ok
-test parser::tests::parses_for_and_break_continue ... ok
-test parser::tests::parses_functions_with_params ... ok
 test parser::tests::parses_enums_tuples_optionals_match_and_init_class ... ok
+test parser::tests::elif_chains_are_iterative_and_keep_the_nesting_bound ... ok
+test parser::tests::parses_functions_with_params ... ok
+test parser::tests::parses_for_and_break_continue ... ok
 test parser::tests::parses_if_else ... ok
-test parser::tests::parses_main_and_print ... ok
 test parser::tests::parses_let_and_arithmetic ... ok
+test parser::tests::parses_main_and_print ... ok
 test parser::tests::parses_pythonic_def_class_range_enumerate_fstring_and_script ... ok
 test parser::tests::parses_safety_opt_out_decorators ... ok
-test parser::tests::elif_chains_are_iterative_and_keep_the_nesting_bound ... ok
+test parser::tests::parses_result_propagation_and_compat_exceptions ... ok
 test parser::tests::parses_structs_regions_step_and_foreach ... ok
 test parser::tests::parses_while_and_assignment ... ok
 test parser::tests::pub_fn_parses_as_a_native_function ... ok
@@ -149,7 +149,6 @@ test pgo::tests::manifest_path_is_a_sibling_of_the_profile ... ok
 test pgo::tests::parses_modes_and_rejects_unknown ... ok
 test pgo::tests::sanitises_profile_components ... ok
 test registry::tests::lockfile_round_trips_deterministically ... ok
-test parser::tests::parses_result_propagation_and_compat_exceptions ... ok
 test registry::tests::manifest_dependency_edit_preserves_other_sections ... ok
 test parser::tests::unknown_and_malformed_decorators_are_syntax_errors ... ok
 test registry::tests::semver_ordering_handles_prereleases ... ok
@@ -158,30 +157,31 @@ test registry::tests::sha256_matches_known_vectors ... ok
 test resolve::tests::from_import_of_private_member_is_e0510_with_the_fix ... ok
 test resolve::tests::duplicate_import_binding_is_e0505 ... ok
 test resolve::tests::from_import_of_unknown_member_is_e0504 ... ok
-test resolve::tests::missing_module_is_e0507 ... ok
 test resolve::tests::import_cycle_reports_the_full_chain ... ok
+test codegen::tests::every_runtime_feature_lowers_to_ir ... ok
+test resolve::tests::missing_module_is_e0507 ... ok
 test resolve::tests::packages_resolve_through_init_and_aliases_bind ... ok
+test resolve::tests::pub_definitions_are_importable ... ok
 test resolve::tests::private_structs_enums_and_consts_are_not_exported_either ... ok
 test tests::default_output_strips_archx_extensions ... ok
 test tests::lto_mode_maps_to_the_clang_flags ... ok
 test tests::lto_mode_parses_exactly_the_three_modes ... ok
-test resolve::tests::pub_definitions_are_importable ... ok
-test tests::opt_ll_path_replaces_any_executable_extension ... ok
 test toolchain::tests::llvm_bin_dir_is_the_sibling_of_the_resource_dir ... ok
-test resolve::tests::topological_order_is_deterministic_and_dependencies_first ... ok
 test toolchain::tests::missing_temp_directory_yields_no_temps ... ok
 test toolchain::tests::precodegen_temp_names_are_recognised ... ok
+test tests::opt_ll_path_replaces_any_executable_extension ... ok
+test resolve::tests::topological_order_is_deterministic_and_dependencies_first ... ok
 
-test result: ok. 157 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.10s
+test result: ok. 157 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.08s
 
 [1m[92m     Running[0m tests/any_all_reversed_repeat.rs (target/debug/build/archx/24f6e4c7b006bf86/out/any_all_reversed_repeat-24f6e4c7b006bf86)
 
 running 3 tests
 test array_repeat_runtime_negative_count_traps ... ok
-test reversed_non_mutating_and_list_repeat_edges ... ok
 test any_all_empty_nested_and_str ... ok
+test reversed_non_mutating_and_list_repeat_edges ... ok
 
-test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.45s
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.41s
 
 [1m[92m     Running[0m tests/any_hardening.rs (target/debug/build/archx/b2253c99c8afe0cc/out/any_hardening-b2253c99c8afe0cc)
 
@@ -194,37 +194,96 @@ test deep_elif_chain_and_nesting_compile_without_stack_overflow ... ok
 test any_isinstance_type_and_user_types ... ok
 test any_dynamic_errors_are_catchable_with_traceback_and_native_spans ... ok
 
-test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.28s
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.94s
 
-[1m[92m     Running[0m tests/audit_boundaries.rs (target/debug/build/archx/afea0e99303fb09e/out/audit_boundaries-afea0e99303fb09e)
+[1m[92m     Running[0m tests/audit_all.rs (target/debug/build/archx/0d9c80f71aff369b/out/audit_all-0d9c80f71aff369b)
 
-running 4 tests
+running 10 tests
 test audit_contract_xfails_090_091_093_102 ... ok
-test audit_native_i64_boundaries ... FAILED
+test audit_collections_vs_cpython ... FAILED
 test audit_datetime_minimal_vs_cpython ... FAILED
 test audit_dual_abi_ax015_vs_contract ... FAILED
+test audit_native_i64_boundaries ... FAILED
+test audit_numeric_bigint_growth_vs_cpython ... FAILED
+test audit_numeric_i64_boundary_vs_cpython ... FAILED
+test audit_numeric_float_edges_vs_cpython ... FAILED
+test audit_functions_exceptions_generators_vs_cpython ... FAILED
+test audit_unicode_vs_cpython ... FAILED
 
 failures:
 
----- audit_native_i64_boundaries stdout ----
+---- audit_collections_vs_cpython stdout ----
 
-thread 'audit_native_i64_boundaries' (12772) panicked at tests/audit_boundaries.rs:135:5:
-AUDIT native-i64-boundaries: 3 case(s) diverged:
-[native-shift64] expected clean exit-101 overflow trap, got exit=Some(0) stdout=1
- stderr=
+thread 'audit_collections_vs_cpython' (11572) panicked at tests/audit_all.rs:177:5:
+AUDIT collections: 5 case(s) diverged from CPython:
+[list-insert-pop-remove] COMPILE-ERROR (CPython stdout=[1, 2, 3, 9]
+[0, 1, 2, 3, 9]
+9 0
+ValueError-remove
+IndexError-pop-empty
+ValueError-index
+)
+  archx: build-exit=Some(1) stderr=error[E0403]: `list.pop()` takes 0 arguments
+  --> 9:14
+   |
+  9 |     print(lst.pop(-1), lst.pop(0))
+   |              ^
+ stdout=
 ---
-[native-shift-neg] expected clean exit-101 overflow trap, got exit=Some(0) stdout=-9223372036854775808
- stderr=
+[dict-more] COMPILE-ERROR (CPython stdout=5 5
+{'a': 5}
+('b', 2)
+{'a': 1}
+['a']
+{'x': 1, 'y': 2}
+[('a', 3)]
+)
+  archx: build-exit=Some(1) stderr=error[E0504]: `dict[str, int]` has no method `setdefault` (supported: `get`, `pop`, `keys`, `values`, `items`, `clear`)
+  --> 5:12
+   |
+  5 |     print(d.setdefault("a", 5), d.setdefault("a", 9))
+   |            ^
+ stdout=
 ---
-[native-float-mod] expected cpython floor-mod "0.5\n-4.0\n", got exit=Some(0) stdout=-1.5
--4.0
- stderr=
+[augassign-alias] COMPILE-ERROR (CPython stdout=[1, 2, 3] [1, 2, 3]
+[1, 1] [1, 1]
+ab abx
+)
+  archx: build-exit=Some(1) stderr=error[E0401]: operator `+=` requires an `int` or `float` target, found `list[int]`
+  --> 6:5
+   |
+  6 |     b += [3]
+   |     ^
+ stdout=
+---
+[unpack-starred] COMPILE-ERROR (CPython stdout=1 [2, 3, 4] 5
+1 [2]
+)
+  archx: build-exit=Some(1) stderr=error[E0301]: expected a variable name in tuple unpacking, found `*`
+  --> 4:8
+   |
+  4 |     a, *b, c = [1, 2, 3, 4, 5]
+   |        ^
+ stdout=
+---
+[comprehension-scope] OUTPUT-DIFF exit archx=Some(0) cpython=Some(0)
+  archx-stdout=[0, 1, 4, 9] 3
+[(0, 0), (1, 1), (2, 4)]
+[0, 3, 6, 9]
+30
+
+  archx-stderr=
+  cpython-stdout=[0, 1, 4, 9] 99
+[(0, 0), (1, 1), (2, 4)]
+[0, 3, 6, 9]
+30
+
 note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
 
 ---- audit_datetime_minimal_vs_cpython stdout ----
 
-thread 'audit_datetime_minimal_vs_cpython' (12300) panicked at tests/audit_boundaries.rs:135:5:
-AUDIT datetime-minimal: 8 case(s) diverged:
+thread 'audit_datetime_minimal_vs_cpython' (11574) panicked at tests/audit_all.rs:177:5:
+AUDIT datetime-minimal: 8 case(s) diverged from CPython:
 [dt-invalid-feb31] OUTPUT-DIFF exit archx=Some(0) cpython=Some(0)
   archx-stdout=accepted 2020 2 31
 
@@ -291,19 +350,17 @@ False
    |                       ^
  stdout=
 ---
-[dt-month-range-assert-type] COMPILE-ERROR (cpython-stdout=ValueError
-)
-  archx: build-exit=Some(1) stderr=error[E0204]: `print` does not format class/struct `datetime__date` automatically; print its fields or an f-string
-  --> 5:9
-   |
-  5 |         print(datetime.date(2020, 13, 1))
-   |         ^
- stdout=
+[dt-month-range-assert-type] OUTPUT-DIFF exit archx=Some(0) cpython=Some(0)
+  archx-stdout=AssertionError
+
+  archx-stderr=
+  cpython-stdout=ValueError
+
 
 ---- audit_dual_abi_ax015_vs_contract stdout ----
 
-thread 'audit_dual_abi_ax015_vs_contract' (12301) panicked at tests/audit_boundaries.rs:135:5:
-AUDIT dual-abi-ax015: 3 case(s) diverged:
+thread 'audit_dual_abi_ax015_vs_contract' (11958) panicked at tests/audit_all.rs:177:5:
+AUDIT dual-abi-ax015: 3 case(s) diverged from CPython:
 [dual-bigint-to-native-int] expected exit=0 stdout="1267650600228229401496703205377\n"
   got exit=Some(101) stdout=archx runtime panic: big int too large to fit in machine int
  stderr=
@@ -324,12 +381,295 @@ AUDIT dual-abi-ax015: 3 case(s) diverged:
    |               ^
  stdout=
 
+---- audit_native_i64_boundaries stdout ----
+
+thread 'audit_native_i64_boundaries' (12985) panicked at tests/audit_all.rs:177:5:
+AUDIT native-i64-boundaries: 3 case(s) diverged from CPython:
+[native-shift64] expected clean exit-101 overflow trap, got exit=Some(0) stdout=1
+ stderr=
+---
+[native-shift-neg] expected clean exit-101 overflow trap, got exit=Some(0) stdout=-9223372036854775808
+ stderr=
+---
+[native-float-mod] expected cpython floor-mod "0.5\n-4.0\n", got exit=Some(0) stdout=-1.5
+-4.0
+ stderr=
+
+---- audit_numeric_bigint_growth_vs_cpython stdout ----
+
+thread 'audit_numeric_bigint_growth_vs_cpython' (13299) panicked at tests/audit_all.rs:177:5:
+AUDIT numeric-bigint-growth: 4 case(s) diverged from CPython:
+[bigint-growth] COMPILE-ERROR (CPython stdout=1267650600228229401496703205377
+3802951800684688204490109616128
+90000000000000000000000000000000000000000000000000
+1267650600228229401496703205376
+62
+(-181092942889747057356671886483, 5)
+5
+2410407066388485413312943138511743903783304490674189252952064
+True
+1000000000000000000000000000005
+-9223372036854775808
+9223372036854775807
+)
+  archx: build-exit=Some(1) stderr=error[E0402]: `divmod()` expects two `int`s, found `int` and `int`
+  --> 9:11
+   |
+  9 |     print(divmod(-(2 ** 100), 7))
+   |           ^
+ stdout=
+---
+[bigint-negative-shift] OUTPUT-DIFF exit archx=Some(101) cpython=Some(0)
+  archx-stdout=archx runtime panic: negative exponent in integer `**` (convert to `float` first)
+
+  archx-stderr=
+  cpython-stdout=ValueError-shift-neg
+ValueError-rshift-neg
+-1237940039285380274899124224
+-10141204801825835211973625643008
+
+---
+[bigint-bitwise] COMPILE-ERROR (CPython stdout=1267650600228229401496703205377
+57
+1267650600228229401496703205631
+-1267650600228229401496703205377
+-1267650600228229401496703205376
+)
+  archx: build-exit=Some(1) stderr=error[E0401]: operator `|` requires `int` operands, found `int` and `int`
+  --> 4:22
+   |
+  4 |     print((2 ** 100) | 1)
+   |                      ^
+ stdout=
+---
+[bigint-index-slice-intstr] COMPILE-ERROR (CPython stdout=IndexError
+[1, 2, 3, 4]
+1000000000000000000000000000000
+9223372036854775808
+)
+  archx: build-exit=Some(1) stderr=error[E0402]: slice index must be `int`, found `int`
+  --> 9:19
+   |
+  9 |     print(lst[1:2 ** 100])
+   |                   ^
+ stdout=
+
+---- audit_numeric_i64_boundary_vs_cpython stdout ----
+
+thread 'audit_numeric_i64_boundary_vs_cpython' (13740) panicked at tests/audit_all.rs:177:5:
+AUDIT numeric-i64-boundary: 2 case(s) diverged from CPython:
+[i64-crossing] OUTPUT-DIFF exit archx=Some(0) cpython=Some(0)
+  archx-stdout=OverflowError
+OverflowError-neg
+9223372036854775808
+9223372036854775808
+
+  archx-stderr=
+  cpython-stdout=9223372036854775808
+-9223372036854775809
+9223372036854775808
+9223372036854775808
+
+---
+[int-float-beyond-i64] OUTPUT-DIFF exit archx=Some(1) cpython=Some(0)
+  archx-stdout=
+  archx-stderr=Traceback (most recent call last):
+  File "int-float-beyond-i64.archx.lang", line 11, in <module>
+  File "int-float-beyond-i64.archx.lang", line 4, in __archx_user_main
+OverflowError: cannot convert float infinity to integer
+
+  cpython-stdout=1000000000000000019884624838656
+-1000000000000000019884624838656
+9300000000000000000
+OverflowError-inf
+
+
+---- audit_numeric_float_edges_vs_cpython stdout ----
+
+thread 'audit_numeric_float_edges_vs_cpython' (13700) panicked at tests/audit_all.rs:177:5:
+AUDIT numeric-float-edges: 1 case(s) diverged from CPython:
+[float-complex-pow] OUTPUT-DIFF exit archx=Some(0) cpython=Some(0)
+  archx-stdout=nan
+nan
+
+  archx-stderr=
+  cpython-stdout=(6.123233995736766e-17+1j)
+(1.0000000000000002+1.7320508075688772j)
+
+
+---- audit_functions_exceptions_generators_vs_cpython stdout ----
+
+thread 'audit_functions_exceptions_generators_vs_cpython' (12830) panicked at tests/audit_all.rs:177:5:
+AUDIT functions-exceptions-generators: 7 case(s) diverged from CPython:
+[closure-late-binding] OUTPUT-DIFF exit archx=Some(0) cpython=Some(0)
+  archx-stdout=[None, None, None]
+
+  archx-stderr=
+  cpython-stdout=[2, 2, 2]
+
+---
+[chained-compare-eval-once] COMPILE-ERROR (CPython stdout=True
+[1, 2, 3]
+False
+[1, 2, 3, 5, 2]
+)
+  archx: build-exit=Some(1) stderr=error[E0501]: undefined variable `calls`
+  --> 5:5
+   |
+  5 |     calls.append(v)
+   |     ^
+ stdout=
+---
+[custom-exception-class] COMPILE-ERROR (CPython stdout=caught-boom
+caught-exception
+)
+  archx: build-exit=Some(1) stderr=error[E0503]: unknown type `Boom` in `except` clause; built-in exceptions are: BaseException, Exception, ArithmeticError, ZeroDivisionError, OverflowError, FloatingPointError, LookupError, IndexError, KeyError, ValueError, TypeError, AssertionError, RuntimeError, MemoryError, NameError, UnboundLocalError, OSError, ImportError, StopIteration, SystemExit, KeyboardInterrupt, GeneratorExit
+  --> 8:5
+   |
+  8 |     except Boom:
+   |     ^
+ stdout=
+---
+[raise-from-chaining] COMPILE-ERROR (CPython stdout=caught-runtime
+True
+)
+  archx: build-exit=Some(1) stderr=error[E0301]: `raise ... from ...` exception chaining is not supported yet
+  --> 8:41
+   |
+  8 |             raise RuntimeError("outer") from e
+   |                                         ^
+ stdout=
+---
+[generator-close-throw] COMPILE-ERROR (CPython stdout=1
+gen-cleanup
+after-close
+gen-cleanup
+[1, 2]
+)
+  archx: build-exit=Some(1) stderr=error[E0504]: dynamic `any` value has no supported method `close`
+  --> 12:6
+   |
+ 12 |     g.close()
+   |      ^
+ stdout=
+---
+[recursion-depth] COMPILE-ERROR (CPython stdout=300
+RecursionError
+)
+  archx: build-exit=Some(1) stderr=error[E0503]: unknown type `RecursionError` in `except` clause; built-in exceptions are: BaseException, Exception, ArithmeticError, ZeroDivisionError, OverflowError, FloatingPointError, LookupError, IndexError, KeyError, ValueError, TypeError, AssertionError, RuntimeError, MemoryError, NameError, UnboundLocalError, OSError, ImportError, StopIteration, SystemExit, KeyboardInterrupt, GeneratorExit
+  --> 11:5
+   |
+ 11 |     except RecursionError:
+   |     ^
+ stdout=
+---
+[identity-and-misc] OUTPUT-DIFF exit archx=Some(0) cpython=Some(0)
+  archx-stdout=True False
+True
+True
+True
+False True False True False True
+True True True
+
+  archx-stderr=
+  cpython-stdout=True False
+False
+True
+True
+False True False True False True
+True True True
+
+
+---- audit_unicode_vs_cpython stdout ----
+
+thread 'audit_unicode_vs_cpython' (14149) panicked at tests/audit_all.rs:177:5:
+AUDIT unicode-strings: 6 case(s) diverged from CPython:
+[unicode-named-escape] COMPILE-ERROR (CPython stdout=é
+)
+  archx: build-exit=Some(1) stderr=error[E0204]: unsupported escape sequence `\N{...}`: Unicode character names are not implemented
+  --> 4:13
+   |
+  4 |     print("\N{LATIN SMALL LETTER E WITH ACUTE}")
+   |             ^
+ stdout=
+---
+[unicode-int-digits] OUTPUT-DIFF exit archx=Some(1) cpython=Some(0)
+  archx-stdout=
+  archx-stderr=Traceback (most recent call last):
+  File "unicode-int-digits.archx.lang", line 6, in <module>
+  File "unicode-int-digits.archx.lang", line 4, in __archx_user_main
+ValueError: invalid literal for int() with base 10: '٤٢'
+
+  cpython-stdout=42
+12
+
+---
+[string-slicing-steps] COMPILE-ERROR (CPython stdout=fedcba ace bd
+ef abcdef abcdef
+[10, 1, 12, 3, 14]
+[5, 3, 1]
+)
+  archx: build-exit=Some(1) stderr=error[E0602]: extended slice assignment (step other than 1) is not supported
+  --> 8:11
+   |
+  8 |     lst[::2] = [10, 12, 14]
+   |           ^
+ stdout=
+---
+[string-methods-more] COMPILE-ERROR (CPython stdout=['a', 'b,c']
+['a', 'b']
+2
+('a', '=', 'b=c')
+--hello--
+True
+a-b
+True
+)
+  archx: build-exit=Some(1) stderr=error[E0403]: `str.split()` takes at most 1 separator argument
+  --> 4:18
+   |
+  4 |     print("a,b,c".split(",", 1))
+   |                  ^
+ stdout=
+---
+[string-format-specs] COMPILE-ERROR (CPython stdout=3.14
+00042
+0xff
+-0042
+1.500
+00042 1.50
+)
+  archx: build-exit=Some(1) stderr=error[E0204]: unsupported format spec `{:#x}`
+  --> 1:1
+   |
+  1 | # archx: dialect=compat, version=1
+   | ^
+ stdout=
+---
+[string-repr-escape] COMPILE-ERROR (CPython stdout='a\nb'
+"it's"
+a	b
+3.0 True None
+)
+  archx: build-exit=Some(1) stderr=error[E0502]: undefined function `repr`
+  --> 4:11
+   |
+  4 |     print(repr("a\nb"))
+   |           ^
+ stdout=
+
 
 failures:
+    audit_collections_vs_cpython
     audit_datetime_minimal_vs_cpython
     audit_dual_abi_ax015_vs_contract
+    audit_functions_exceptions_generators_vs_cpython
     audit_native_i64_boundaries
+    audit_numeric_bigint_growth_vs_cpython
+    audit_numeric_float_edges_vs_cpython
+    audit_numeric_i64_boundary_vs_cpython
+    audit_unicode_vs_cpython
 
-test result: FAILED. 1 passed; 3 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.37s
+test result: FAILED. 1 passed; 9 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.88s
 
-[1m[91merror[0m: test failed, to rerun pass `--test audit_boundaries`
+[1m[91merror[0m: test failed, to rerun pass `--test audit_all`
